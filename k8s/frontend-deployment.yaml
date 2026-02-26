@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: aho-frontend }
+spec:
+  replicas: 2
+  selector: { matchLabels: { app: aho-frontend } }
+  template:
+    metadata: { labels: { app: aho-frontend } }
+    spec:
+      containers:
+        - name: frontend
+          image: aho/frontend:latest
+          ports: [{ containerPort: 80 }]
+---
+apiVersion: v1
+kind: Service
+metadata: { name: aho-frontend }
+spec:
+  selector: { app: aho-frontend }
+  ports: [{ port: 80, targetPort: 80 }]
