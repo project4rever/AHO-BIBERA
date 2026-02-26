@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: aho-backend }
+spec:
+  replicas: 2
+  selector: { matchLabels: { app: aho-backend } }
+  template:
+    metadata: { labels: { app: aho-backend } }
+    spec:
+      containers:
+        - name: backend
+          image: aho/backend:latest
+          ports: [{ containerPort: 4000 }]
+          envFrom: [{ secretRef: { name: aho-secrets } }, { configMapRef: { name: aho-config } }]
+---
+apiVersion: v1
+kind: Service
+metadata: { name: aho-backend }
+spec:
+  selector: { app: aho-backend }
+  ports: [{ port: 4000, targetPort: 4000 }]
